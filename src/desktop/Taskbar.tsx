@@ -13,26 +13,34 @@ export function Taskbar() {
 
     return (
         <footer className="taskbar">
+            {/* Left side task bar */}
             <div className="taskbar-left">
-                {/* Left side task bar */}
                 <img src="/public/images/icons/heart.png" alt="" />
                 <img src="/public/images/icons/heart.png" alt="" />
                 <img src="/public/images/icons/heart.png" alt="" />
                 <span>Xaizko</span>
             </div>
+
             {/* Center of taskbar */}
             <div className="taskbar-center">
+                <button type="button" className="taskbar-avatar">
+                    <img src="/public/images/icons/avatar.png" alt="" />
+                </button>
+                
+                {/* Divider between avatar and buttons */}   
+                <span className="taskbar-divider"></span>
+
                 <button type="button" className="taskbar-btn">
-                    Start
+                    <img src="/public/images/icons/projects.png" alt="" />
                 </button>
                 <button type="button" className="taskbar-btn">
-                    Projects
+                    <img src="/public/images/icons/resume.png" alt="" />
                 </button>
                 <button type="button" className="taskbar-btn">
-                    Resume
+                    <img src="/public/images/icons/contact.png" alt="" />
                 </button>
                 <button type="button" className="taskbar-btn">
-                    Contact
+                    <img src="/public/images/icons/github.png" alt="" />
                 </button>
             </div>
 
