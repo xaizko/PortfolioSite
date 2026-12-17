@@ -1,3 +1,5 @@
+import { Taskbar } from "./Taskbar"
+
 export function Desktop() {
     return (
         <div className="desktop-shell">
@@ -19,6 +21,8 @@ export function Desktop() {
                     <span>Contact</span>
                 </button>
             </div>
+
+            <Taskbar />
         </div>
     )
 }

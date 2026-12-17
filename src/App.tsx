@@ -1,5 +1,5 @@
 import './App.css'
-import { Desktop } from "./desktop/Desktop.tsx"
+import { Desktop } from "./desktop/Desktop"
 
 function App() {
     return (
