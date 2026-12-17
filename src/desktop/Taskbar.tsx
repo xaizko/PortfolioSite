@@ -19,44 +19,43 @@ export function Taskbar() {
                 <img src="/public/images/icons/heart.png" alt="" />
                 <img src="/public/images/icons/heart.png" alt="" />
                 <span>Xaizko</span>
+            </div>
+            {/* Center of taskbar */}
+            <div className="taskbar-center">
+                <button type="button" className="taskbar-btn">
+                    Start
+                </button>
+                <button type="button" className="taskbar-btn">
+                    Projects
+                </button>
+                <button type="button" className="taskbar-btn">
+                    Resume
+                </button>
+                <button type="button" className="taskbar-btn">
+                    Contact
+                </button>
+            </div>
 
-                {/* Center of taskbar */}
-                <div className="taskbar-center">
+            {/* Right side task bar */}
+            <div className="taskbar-right">
+                <div className="taskbar-tray">
                     <button type="button" className="taskbar-btn">
-                        Start
+                        <img src="/public/images/icons/wifi.png" alt="" />
                     </button>
                     <button type="button" className="taskbar-btn">
-                        Projects
+                        <img src="/public/images/icons/sound.png" alt="" />
                     </button>
                     <button type="button" className="taskbar-btn">
-                        Resume
-                    </button>
-                    <button type="button" className="taskbar-btn">
-                        Contact
+                        <img src="/public/images/icons/battery.png" alt="" />
                     </button>
                 </div>
 
-                {/* Right side task bar */}
-                <div className="taskbar-right">
-                    <div className="taskbar-tray">
-                        <button type="button" className="taskbar-btn">
-                            <img src="/public/images/icons/wifi.png" alt="" />
-                        </button>
-                        <button type="button" className="taskbar-btn">
-                            <img src="/public/images/icons/sound.png" alt="" />
-                        </button>
-                        <button type="button" className="taskbar-btn">
-                            <img src="/public/images/icons/battery.png" alt="" />
-                        </button>
-                    </div>
-
-                    {/* Time and date */}
-                    <time className="taskbar-clock" dateTime={now.toISOString()}>
-                        <span>{timeFormatter.format(now)}</span>
-                        <span>{dateFormatter.format(now)}</span>
-                    </time>
-                </div>
+                {/* Time and date */}
+                <time className="taskbar-clock" dateTime={now.toISOString()}>
+                    <span>{timeFormatter.format(now)}</span>
+                    <span>{dateFormatter.format(now)}</span>
+                </time>
             </div>
         </footer>
-    )
+    );
 }
