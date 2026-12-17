@@ -1,10 +1,9 @@
 import './App.css'
+import { Desktop } from "./desktop/Desktop.tsx"
 
 function App() {
     return (
-        <main>
-            <h1>Xaizko's Portfolio</h1>
-        </main>
+        <Desktop />
     )
 }
 
