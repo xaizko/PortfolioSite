@@ -211,3 +211,73 @@ button:focus-visible {
     color: var(--text);
     font-variant-numeric: tabular-nums;
 }
+
+/* Start Menu */
+.start-menu {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--bg-window);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  z-index: 20;
+}
+
+.start-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.start-menu-item:hover {
+  background: var(--bg-card);
+}
+
+.start-menu-item img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Taskbar open / minimized indicators */
+.taskbar-btn {
+  position: relative;
+}
+
+.taskbar-btn[data-state="open"] {
+  background: var(--bg-card);
+}
+
+.taskbar-btn[data-state]::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent-gold);
+}
+
+.taskbar-btn[data-state="minimized"]::after {
+  width: 6px;
+  background: var(--text-muted);
+}
+
+.taskbar-avatar[data-active] {
+  border-color: var(--accent-gold);
+}
