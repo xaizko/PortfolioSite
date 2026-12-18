@@ -1,6 +1,10 @@
 import { Taskbar } from "./Taskbar"
 
-export function Desktop() {
+interface DesktopProps {
+    onLock: () => void;
+}
+
+export function Desktop({ onLock }: DesktopProps) {
     return (
         <div className="desktop-shell">
             <div className="desktop-shortcuts">

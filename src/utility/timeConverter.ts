@@ -9,3 +9,8 @@ export const dateFormatter = new Intl.DateTimeFormat(undefined, {
     year: "numeric",
 })
 
+export const lockDateFormatter = new Intl.DateTimeFormat(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+})
