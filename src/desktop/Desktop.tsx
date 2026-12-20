@@ -81,6 +81,7 @@ export function Desktop({ onLock }: DesktopProps) {
                 {activeApp && (
                     <AppWindow
                         key={activeApp.id}
+                        appId={activeApp.id}
                         title={activeApp.label}
                         icon={activeApp.icon}
                         isMinimized={windowState.status === "minimized"}

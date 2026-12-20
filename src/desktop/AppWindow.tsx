@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import type { AppId } from "./apps";
 import "./css/AppWindow.css";
 
 interface AppWindowProps {
+    appId: AppId
     title: string;
     icon: string;
     isMinimized: boolean;
@@ -11,6 +13,7 @@ interface AppWindowProps {
 }
 
 export function AppWindow({
+    appId,
     title,
     icon,
     isMinimized,
@@ -19,7 +22,11 @@ export function AppWindow({
     children,
 }: AppWindowProps) {
     return (
-        <section className="app-window" hidden={isMinimized}>
+        <section 
+            className="app-window" 
+            data-app={appId}
+            hidden={isMinimized}
+        >
             {/* This is the header section of the window */}
             <header className="window-titlebar">
                 <div className="window-title">

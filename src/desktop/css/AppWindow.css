@@ -1,3 +1,20 @@
+/* Per-app header colors */
+.app-window[data-app="about"] {
+    --window-header: #D8C2FF;
+}
+
+.app-window[data-app="projects"] {
+    --window-header: #FFCF84;
+}
+
+.app-window[data-app="resume"] {
+    --window-header: #9CD2FF;
+}
+
+.app-window[data-app="contact"] {
+    --window-header: #FF9DBE;
+}
+
 .app-window {
     position: absolute;
     top: 50%;
@@ -23,10 +40,43 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
-    background: var(--bg-shell);
-    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    background: var(--window-header, var(--bg-shell));
+    border-bottom: 1.5px solid var(--bg-shell);
     user-select: none;
+}
+
+.window-title h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--bg-shell);
+}
+
+.window-ctrl-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    background: #F4F0FF;
+    border: 1.5px solid var(--bg-shell);
+    color: var(--bg-shell);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1;
+    transition: filter 120ms ease, transform 120ms ease;
+}
+
+.window-ctrl-close {
+    background: #FF9DBE;
+}
+
+.window-ctrl-btn:hover {
+    filter: brightness(0.95);
+}
+
+.window-ctrl-btn:active {
+    transform: scale(0.95);
 }
 
 .window-title {
@@ -42,41 +92,10 @@
     image-rendering: pixelated;
 }
 
-.window-title h2 {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text);
-}
-
 .window-controls {
     display: flex;
     align-items: center;
     gap: 8px;
-}
-
-.window-ctrl-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    display: grid;
-    place-items: center;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-size: 0.95rem;
-    line-height: 1;
-    transition: background-color 120ms ease, border-color 120ms ease;
-}
-
-.window-ctrl-btn:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: var(--text-muted);
-}
-
-.window-ctrl-close:hover {
-    background: var(--accent-pink);
-    border-color: var(--accent-pink);
-    color: var(--bg-shell);
 }
 
 .window-body {
