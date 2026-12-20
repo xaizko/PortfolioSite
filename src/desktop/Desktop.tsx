@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { APPS, getApp, type AppId, type PanelId, type WindowState } from "./apps"
 import { AppWindow } from "./AppWindow"
 import { Taskbar } from "./Taskbar"
+import { StartMenu } from "./StartMenu";
 
 interface DesktopProps {
     onLock: () => void;
@@ -93,22 +94,11 @@ export function Desktop({ onLock }: DesktopProps) {
                 )}
 
                 {activePanel === "start" && (
-                    <nav className="start-menu">
-                        {APPS.map((app) => (
-                            <button
-                                key={app.id}
-                                type="button"
-                                className="start-menu-item"
-                                onClick={(e) => handleTaskbarAppClick(app.id, e.currentTarget)}
-                            >
-                                <img src={app.icon} alt="" />
-                                <span>{app.label}</span>
-                            </button>
-                        ))}
-                        <button type="button" className="start-menu-item" onClick={onLock}>
-                            Lock Screen
-                        </button>
-                    </nav>
+                    <StartMenu
+                        onOpenApp={openApp}
+                        onOpenGitHub={() => setActivePanel("github")}
+                        onLock={onLock}
+                    />
                 )}
             </main>
 
