@@ -1,0 +1,106 @@
+/* Per-app header colors */
+.app-window[data-app="about"] {
+    --window-header: #D8C2FF;
+}
+
+.app-window[data-app="projects"] {
+    --window-header: #FFCF84;
+}
+
+.app-window[data-app="resume"] {
+    --window-header: #9CD2FF;
+}
+
+.app-window[data-app="contact"] {
+    --window-header: #FF9DBE;
+}
+
+.app-window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(720px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-window);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    z-index: 10;
+}
+
+.app-window[hidden] {
+    display: none;
+}
+
+.window-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--window-header, var(--bg-shell));
+    border-bottom: 1.5px solid var(--bg-shell);
+    user-select: none;
+}
+
+.window-title h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--bg-shell);
+}
+
+.window-ctrl-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    background: #F4F0FF;
+    border: 1.5px solid var(--bg-shell);
+    color: var(--bg-shell);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1;
+    transition: filter 120ms ease, transform 120ms ease;
+}
+
+.window-ctrl-close {
+    background: #FF9DBE;
+}
+
+.window-ctrl-btn:hover {
+    filter: brightness(0.95);
+}
+
+.window-ctrl-btn:active {
+    transform: scale(0.95);
+}
+
+.window-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.window-title img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.window-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.window-body {
+    padding: 20px;
+    min-height: 0;
+    overflow-y: auto;
+    color: var(--text);
+}

@@ -1,7 +1,22 @@
 import { useEffect, useState } from "react";
 import { dateFormatter, timeFormatter } from "../utility/timeConverter"
+import { APPS, type AppId, type WindowState } from "./apps";
 
-export function Taskbar() {
+interface TaskbarProps {
+    windowState: WindowState;
+    isStartOpen: boolean;
+    onToggleStart: () => void;
+    onAppClick: (app: AppId, launcher: HTMLElement) => void;
+}
+
+const PINNED_APPS = APPS.filter((app) => app.pinnedToTaskbar);
+
+export function Taskbar({
+    windowState,
+    isStartOpen,
+    onToggleStart,
+    onAppClick,
+}: TaskbarProps) {
     // State to hold the current time
     const [now, setNow] = useState(() => new Date())
 
@@ -23,22 +38,38 @@ export function Taskbar() {
 
             {/* Center of taskbar */}
             <div className="taskbar-center">
-                <button type="button" className="taskbar-avatar">
+                <button 
+                    type="button" 
+                    className="taskbar-avatar"
+                    data-active={isStartOpen || undefined}
+                    onClick={onToggleStart}
+                    >
                     <img src="/images/icons/avatar.png" alt="" />
                 </button>
                 
                 {/* Divider between avatar and buttons */}   
                 <span className="taskbar-divider"></span>
 
-                <button type="button" className="taskbar-btn">
-                    <img src="/images/icons/projects.png" alt="" />
-                </button>
-                <button type="button" className="taskbar-btn">
-                    <img src="/images/icons/resume.png" alt="" />
-                </button>
-                <button type="button" className="taskbar-btn">
-                    <img src="/images/icons/contact.png" alt="" />
-                </button>
+                {PINNED_APPS.map((app) => {
+                    const appState = 
+                        windowState.status !== "closed" && windowState.app === app.id
+                            ? windowState.status
+                            : undefined;
+                    
+                            return (
+                                <button
+                                    key={app.id}
+                                    type="button"
+                                    className="taskbar-btn"
+                                    data-state={appState}
+                                    onClick={(e) => onAppClick(app.id, e.currentTarget)}
+                                >
+                                    <img src={app.icon} alt="" />
+                                </button>
+                            );
+                })}
+
+                {/* TODO: Add github page wiring */}
                 <button type="button" className="taskbar-btn">
                     <img src="/images/icons/github.png" alt="" />
                 </button>
