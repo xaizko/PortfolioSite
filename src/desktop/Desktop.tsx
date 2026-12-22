@@ -3,6 +3,7 @@ import { APPS, getApp, type AppId, type PanelId, type WindowState } from "./apps
 import { AppWindow } from "./AppWindow"
 import { Taskbar } from "./Taskbar"
 import { StartMenu } from "./StartMenu";
+import { ProjectList } from "./ProjectList"
 
 interface DesktopProps {
     onLock: () => void;
@@ -14,6 +15,7 @@ export function Desktop({ onLock }: DesktopProps) {
 
     const [windowState, setWindowState] = useState<WindowState>({ status: "closed" });
     const [activePanel, setActivePanel] = useState<PanelId>(null);
+    const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
 
     // Handle opening an app window
     useEffect(() => {
@@ -60,6 +62,11 @@ export function Desktop({ onLock }: DesktopProps) {
         lastLauncherRef.current?.focus();
     }
 
+    function handleSelectProject(projectId: string) {
+        setActivePanel(null);
+        setSelectedProjectId(projectId);
+    }
+
     const activeApp = windowState.status === "closed" ? null: getApp(windowState.app);
     
     return (
@@ -89,7 +96,14 @@ export function Desktop({ onLock }: DesktopProps) {
                         onMinimize={minimizeWindow}
                         onClose={closeWindow}
                     >
-                        <p>{activeApp.label} content...</p>
+                        {activeApp.id === "projects" ? (
+                            <ProjectList
+                                selectedProjectId={selectedProjectId}
+                                onSelectProject={handleSelectProject}
+                            />
+                        ) : (
+                            <p>{activeApp.label} coming soon...</p>
+                        )}
                     </AppWindow>
                 )}
 
