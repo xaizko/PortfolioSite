@@ -1,0 +1,62 @@
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gallery-stage {
+    background: var(--bg-shell);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.gallery-image-btn {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1360 / 592;
+}
+
+.gallery-image-btn:disabled {
+    cursor: default;
+}
+
+.gallery-image-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.gallery-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.gallery-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.gallery-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+}
+
+.gallery-btn:hover {
+    border-color: var(--accent-gold);
+}
+
+.gallery-counter {
+    font-variant-numeric: tabular-nums;
+}

@@ -4,6 +4,8 @@ import { AppWindow } from "./AppWindow"
 import { Taskbar } from "./Taskbar"
 import { StartMenu } from "./StartMenu";
 import { ProjectList } from "./ProjectList"
+import { PROJECTS } from "./content/projects";
+import { ProjectDialog } from "./ProjectDialog";
 
 interface DesktopProps {
     onLock: () => void;
@@ -16,6 +18,9 @@ export function Desktop({ onLock }: DesktopProps) {
     const [windowState, setWindowState] = useState<WindowState>({ status: "closed" });
     const [activePanel, setActivePanel] = useState<PanelId>(null);
     const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+
+    const lastProjectRowRef = useRef<HTMLElement | null>(null);
+    const selectedProject = PROJECTS.find((p) => p.id === selectedProjectId) ?? null;
 
     // Handle opening an app window
     useEffect(() => {
@@ -61,10 +66,15 @@ export function Desktop({ onLock }: DesktopProps) {
         setWindowState({ status: "closed" });
         lastLauncherRef.current?.focus();
     }
-
-    function handleSelectProject(projectId: string) {
+    function handleSelectProject(projectId: string, rowEl: HTMLElement) {
+        lastProjectRowRef.current = rowEl;
         setActivePanel(null);
         setSelectedProjectId(projectId);
+    }
+
+    function handleCloseProject() {
+        setSelectedProjectId(null);
+        lastProjectRowRef.current?.focus();
     }
 
     const activeApp = windowState.status === "closed" ? null: getApp(windowState.app);
@@ -121,6 +131,11 @@ export function Desktop({ onLock }: DesktopProps) {
                 isStartOpen={activePanel === "start"}
                 onToggleStart={() => setActivePanel((prev) => (prev === "start" ? null : "start"))}
                 onAppClick={handleTaskbarAppClick}
+            />
+
+            <ProjectDialog
+                project={selectedProject}
+                onClose={handleCloseProject}
             />
         </div>
     )
