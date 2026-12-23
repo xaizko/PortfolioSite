@@ -66,8 +66,7 @@ export function Desktop({ onLock }: DesktopProps) {
         setWindowState({ status: "closed" });
         lastLauncherRef.current?.focus();
     }
-    function handleSelectProject(projectId: string, rowEl: HTMLElement) {
-        lastProjectRowRef.current = rowEl;
+    function handleSelectProject(projectId: string) {
         setActivePanel(null);
         setSelectedProjectId(projectId);
     }
