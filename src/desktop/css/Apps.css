@@ -1,0 +1,122 @@
+.app-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.pixel-heading {
+    font-family: 'Minecraft', 'Jersey 10', monospace;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--text);
+    -webkit-font-smoothing: none;
+}
+
+.pixel-subheading {
+    font-family: 'Minecraft', 'Jersey 10', monospace;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--text);
+    -webkit-font-smoothing: none;
+}
+
+.app-copy {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.app-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 4px 0;
+}
+
+/* Shared CTA Buttons */
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--bg-shell);
+    text-decoration: none;
+    transition: filter 120ms ease, transform 120ms ease;
+}
+
+.cta-btn:hover {
+    filter: brightness(0.95);
+}
+
+.cta-btn:active {
+    transform: scale(0.98);
+}
+
+.cta-purple {
+    background: #D8C2FF;
+}
+
+.cta-pink {
+    background: #FF9DBE;
+}
+
+.cta-gold {
+    background: #FFCF84;
+}
+
+/* About */
+.about-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.about-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2px solid var(--text);
+    object-fit: cover;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.about-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.about-handle {
+    font-family: monospace;
+    font-size: 0.95rem;
+    color: #C7B2FF;
+}
+
+.about-hearts {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.about-hearts img {
+    width: 22px;
+    height: 22px;
+    image-rendering: pixelated;
+}
+
+.about-mint {
+    color: #7CE8B5;
+    margin-bottom: 6px;
+}
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
