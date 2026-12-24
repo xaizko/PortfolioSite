@@ -5,7 +5,9 @@ import { APPS, type AppId, type WindowState } from "./apps";
 interface TaskbarProps {
     windowState: WindowState;
     isStartOpen: boolean;
+    isGitHubOpen: boolean;
     onToggleStart: () => void;
+    onToggleGitHub: () => void;
     onAppClick: (app: AppId, launcher: HTMLElement) => void;
 }
 
@@ -14,7 +16,9 @@ const PINNED_APPS = APPS.filter((app) => app.pinnedToTaskbar);
 export function Taskbar({
     windowState,
     isStartOpen,
+    isGitHubOpen,
     onToggleStart,
+    onToggleGitHub,
     onAppClick,
 }: TaskbarProps) {
     // State to hold the current time
@@ -69,8 +73,12 @@ export function Taskbar({
                             );
                 })}
 
-                {/* TODO: Add github page wiring */}
-                <button type="button" className="taskbar-btn">
+                <button 
+                    type="button" 
+                    className="taskbar-btn"
+                    data-state={isGitHubOpen ? "open" : undefined}
+                    onClick={onToggleGitHub}
+                >
                     <img src="/images/icons/github.png" alt="" />
                 </button>
             </div>

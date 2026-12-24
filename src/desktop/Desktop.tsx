@@ -152,7 +152,9 @@ export function Desktop({ onLock }: DesktopProps) {
             <Taskbar
                 windowState={windowState}
                 isStartOpen={activePanel === "start"}
+                isGitHubOpen={activePanel === "github"}
                 onToggleStart={() => setActivePanel((prev) => (prev === "start" ? null : "start"))}
+                onToggleGitHub={() => setActivePanel((prev) => (prev === "github" ? null : "github"))}
                 onAppClick={handleTaskbarAppClick}
             />
 
