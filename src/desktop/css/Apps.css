@@ -120,3 +120,155 @@
     gap: 12px;
     margin-top: 4px;
 }
+
+/* Contact */
+.contact-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    text-align: left;
+    transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.contact-row:hover {
+    border-color: #FF9DBE;
+    background: rgba(255, 157, 190, 0.08);
+}
+
+.contact-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.contact-icon-pink {
+    background: rgba(255, 157, 190, 0.16);
+}
+
+.contact-icon-box img {
+    width: 22px;
+    height: 22px;
+    image-rendering: pixelated;
+}
+
+.contact-row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.contact-row-text strong {
+    color: var(--text);
+    font-size: 0.98rem;
+}
+
+.contact-row-text span {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.contact-chevron {
+    font-size: 1.4rem;
+    color: var(--text-muted);
+}
+
+/* Email & GitHub Overlay Panels */
+.overlay-panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(500px, calc(100% - 32px));
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: var(--bg-window);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    z-index: 30;
+}
+
+.panel-close-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: #FF9DBE;
+    color: var(--bg-shell);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.email-address {
+    font-family: monospace;
+    font-size: 1.15rem;
+    color: #FF9DBE;
+}
+
+.email-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.panel-back-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.panel-back-btn:hover {
+    border-color: var(--text-muted);
+}
+
+.github-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.github-profile-link:hover {
+    color: #FFCF84;
+}
+
+.github-profile-link img {
+    width: 20px;
+    height: 20px;
+    image-rendering: pixelated;
+}

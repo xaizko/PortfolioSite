@@ -7,6 +7,9 @@ import { ProjectList } from "./ProjectList"
 import { PROJECTS } from "./content/projects";
 import { ProjectDialog } from "./ProjectDialog";
 import { AboutApp } from "./AboutApp";
+import { ContactApp } from "./ContactApp";
+import { EmailPanel } from "./EmailPanel";
+import { GitHubPanel } from "./GitHubPanel";
 
 interface DesktopProps {
     onLock: () => void;
@@ -87,6 +90,12 @@ export function Desktop({ onLock }: DesktopProps) {
                 onSelectProject={handleSelectProject}
             />
         ),
+        contact: () => (
+            <ContactApp
+                onOpenEmail={() => setActivePanel("email")}
+                onOpenGithub={() => setActivePanel("github")}
+            />
+        ),
     };
 
     return (
@@ -125,6 +134,17 @@ export function Desktop({ onLock }: DesktopProps) {
                         onOpenApp={openApp}
                         onOpenGitHub={() => setActivePanel("github")}
                         onLock={onLock}
+                    />
+                )}
+
+                {activePanel === "email" && (
+                    <EmailPanel onClose={() => setActivePanel(null)} />
+                )}
+
+                {activePanel === "github" && (
+                    <GitHubPanel
+                        onBrowseProjects={() => openApp("projects")}
+                        onClose={() => setActivePanel(null)}
                     />
                 )}
             </main>
