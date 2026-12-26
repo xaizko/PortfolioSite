@@ -272,3 +272,235 @@
     height: 20px;
     image-rendering: pixelated;
 }
+
+/* Resume */
+.resume-app {
+    display: flex;
+    flex-direction: column;
+    height: min(500px, 65dvh);
+}
+
+.resume-sticky-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.resume-subtitle {
+    color: #9CD2FF;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.resume-nav-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.resume-pill {
+    padding: 6px 16px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: #9CD2FF;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.resume-pill:hover {
+    border-color: #9CD2FF;
+    background: rgba(156, 210, 255, 0.1);
+}
+
+.resume-scroll-hint {
+    margin-left: auto;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.resume-scroll-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-top: 18px;
+    padding-right: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.resume-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.resume-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.resume-item-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.resume-dates {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.resume-role {
+    color: #9CD2FF;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.resume-school {
+    color: #9CD2FF;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.resume-degree {
+    color: var(--text);
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+}
+
+/* Résumé Project Cards */
+.resume-project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resume-project-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    text-align: left;
+    transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.resume-project-card:hover {
+    border-color: #9CD2FF;
+    background: rgba(156, 210, 255, 0.08);
+}
+
+.resume-project-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.resume-project-icon img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.resume-project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.resume-project-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.resume-project-top strong {
+    color: var(--text);
+    font-size: 0.98rem;
+}
+
+.resume-project-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.resume-tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--bg-shell);
+    border: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text);
+}
+
+.resume-tech-badge img {
+    width: 13px;
+    height: 13px;
+    object-fit: contain;
+}
+
+.resume-project-summary {
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Skills & Footer */
+.resume-skill-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.resume-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+.resume-top-btn {
+    padding: 11px 20px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: #9CD2FF;
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition: border-color 120ms ease;
+}
+
+.resume-top-btn:hover {
+    border-color: #9CD2FF;
+}

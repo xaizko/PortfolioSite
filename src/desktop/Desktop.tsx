@@ -10,6 +10,7 @@ import { AboutApp } from "./AboutApp";
 import { ContactApp } from "./ContactApp";
 import { EmailPanel } from "./EmailPanel";
 import { GitHubPanel } from "./GitHubPanel";
+import { ResumeApp } from "./ResumeApp";
 
 interface DesktopProps {
     onLock: () => void;
@@ -94,6 +95,12 @@ export function Desktop({ onLock }: DesktopProps) {
             <ContactApp
                 onOpenEmail={() => setActivePanel("email")}
                 onOpenGithub={() => setActivePanel("github")}
+            />
+        ),
+        resume: () => (
+            <ResumeApp
+                onOpenApp={openApp}
+                onSelectProject={handleSelectProject}
             />
         ),
     };
