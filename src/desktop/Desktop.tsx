@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { APPS, getApp, type AppId, type PanelId, type WindowState } from "./apps"
 import { AppWindow } from "./AppWindow"
 import { Taskbar } from "./Taskbar"
@@ -6,6 +6,11 @@ import { StartMenu } from "./StartMenu";
 import { ProjectList } from "./ProjectList"
 import { PROJECTS } from "./content/projects";
 import { ProjectDialog } from "./ProjectDialog";
+import { AboutApp } from "./AboutApp";
+import { ContactApp } from "./ContactApp";
+import { EmailPanel } from "./EmailPanel";
+import { GitHubPanel } from "./GitHubPanel";
+import { ResumeApp } from "./ResumeApp";
 
 interface DesktopProps {
     onLock: () => void;
@@ -76,8 +81,30 @@ export function Desktop({ onLock }: DesktopProps) {
         lastProjectRowRef.current?.focus();
     }
 
-    const activeApp = windowState.status === "closed" ? null: getApp(windowState.app);
-    
+    const activeApp = windowState.status === "closed" ? null : getApp(windowState.app);
+
+    const appViews: Partial<Record<AppId, () => ReactNode>> = {
+        about: () => <AboutApp onOpenApp={openApp} />,
+        projects: () => (
+            <ProjectList
+                selectedProjectId={selectedProjectId}
+                onSelectProject={handleSelectProject}
+            />
+        ),
+        contact: () => (
+            <ContactApp
+                onOpenEmail={() => setActivePanel("email")}
+                onOpenGithub={() => setActivePanel("github")}
+            />
+        ),
+        resume: () => (
+            <ResumeApp
+                onOpenApp={openApp}
+                onSelectProject={handleSelectProject}
+            />
+        ),
+    };
+
     return (
         <div className="desktop-shell" ref={desktopRef} tabIndex={-1}>
             <main className="desktop-workspace">
@@ -105,14 +132,7 @@ export function Desktop({ onLock }: DesktopProps) {
                         onMinimize={minimizeWindow}
                         onClose={closeWindow}
                     >
-                        {activeApp.id === "projects" ? (
-                            <ProjectList
-                                selectedProjectId={selectedProjectId}
-                                onSelectProject={handleSelectProject}
-                            />
-                        ) : (
-                            <p>{activeApp.label} coming soon...</p>
-                        )}
+                        {appViews[activeApp.id]?.() ?? <p>{activeApp.label} coming soon...</p>}
                     </AppWindow>
                 )}
 
@@ -123,12 +143,25 @@ export function Desktop({ onLock }: DesktopProps) {
                         onLock={onLock}
                     />
                 )}
+
+                {activePanel === "email" && (
+                    <EmailPanel onClose={() => setActivePanel(null)} />
+                )}
+
+                {activePanel === "github" && (
+                    <GitHubPanel
+                        onBrowseProjects={() => openApp("projects")}
+                        onClose={() => setActivePanel(null)}
+                    />
+                )}
             </main>
 
             <Taskbar
                 windowState={windowState}
                 isStartOpen={activePanel === "start"}
+                isGitHubOpen={activePanel === "github"}
                 onToggleStart={() => setActivePanel((prev) => (prev === "start" ? null : "start"))}
+                onToggleGitHub={() => setActivePanel((prev) => (prev === "github" ? null : "github"))}
                 onAppClick={handleTaskbarAppClick}
             />
 

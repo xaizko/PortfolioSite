@@ -1,0 +1,506 @@
+.app-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.pixel-heading {
+    font-family: 'Minecraft', 'Jersey 10', monospace;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--text);
+    -webkit-font-smoothing: none;
+}
+
+.pixel-subheading {
+    font-family: 'Minecraft', 'Jersey 10', monospace;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--text);
+    -webkit-font-smoothing: none;
+}
+
+.app-copy {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.app-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 4px 0;
+}
+
+/* Shared CTA Buttons */
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--bg-shell);
+    text-decoration: none;
+    transition: filter 120ms ease, transform 120ms ease;
+}
+
+.cta-btn:hover {
+    filter: brightness(0.95);
+}
+
+.cta-btn:active {
+    transform: scale(0.98);
+}
+
+.cta-purple {
+    background: #D8C2FF;
+}
+
+.cta-pink {
+    background: #FF9DBE;
+}
+
+.cta-gold {
+    background: #FFCF84;
+}
+
+/* About */
+.about-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.about-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2px solid var(--text);
+    object-fit: cover;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.about-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.about-handle {
+    font-family: monospace;
+    font-size: 0.95rem;
+    color: #C7B2FF;
+}
+
+.about-hearts {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.about-hearts img {
+    width: 22px;
+    height: 22px;
+    image-rendering: pixelated;
+}
+
+.about-mint {
+    color: #7CE8B5;
+    margin-bottom: 6px;
+}
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+/* Contact */
+.contact-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    text-align: left;
+    transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.contact-row:hover {
+    border-color: #FF9DBE;
+    background: rgba(255, 157, 190, 0.08);
+}
+
+.contact-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.contact-icon-pink {
+    background: rgba(255, 157, 190, 0.16);
+}
+
+.contact-icon-box img {
+    width: 22px;
+    height: 22px;
+    image-rendering: pixelated;
+}
+
+.contact-row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.contact-row-text strong {
+    color: var(--text);
+    font-size: 0.98rem;
+}
+
+.contact-row-text span {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.contact-chevron {
+    font-size: 1.4rem;
+    color: var(--text-muted);
+}
+
+/* Email & GitHub Overlay Panels */
+.overlay-panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(500px, calc(100% - 32px));
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: var(--bg-window);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    z-index: 30;
+}
+
+.panel-close-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: #FF9DBE;
+    color: var(--bg-shell);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.email-address {
+    font-family: monospace;
+    font-size: 1.15rem;
+    color: #FF9DBE;
+}
+
+.email-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.panel-back-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.panel-back-btn:hover {
+    border-color: var(--text-muted);
+}
+
+.github-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.github-profile-link:hover {
+    color: #FFCF84;
+}
+
+.github-profile-link img {
+    width: 20px;
+    height: 20px;
+    image-rendering: pixelated;
+}
+
+/* Resume */
+.resume-app {
+    display: flex;
+    flex-direction: column;
+    height: min(500px, 65dvh);
+}
+
+.resume-sticky-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.resume-subtitle {
+    color: #9CD2FF;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.resume-nav-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.resume-pill {
+    padding: 6px 16px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: #9CD2FF;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.resume-pill:hover {
+    border-color: #9CD2FF;
+    background: rgba(156, 210, 255, 0.1);
+}
+
+.resume-scroll-hint {
+    margin-left: auto;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.resume-scroll-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-top: 18px;
+    padding-right: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.resume-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.resume-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.resume-item-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.resume-dates {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.resume-role {
+    color: #9CD2FF;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.resume-school {
+    color: #9CD2FF;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.resume-degree {
+    color: var(--text);
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+}
+
+/* Résumé Project Cards */
+.resume-project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resume-project-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    text-align: left;
+    transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.resume-project-card:hover {
+    border-color: #9CD2FF;
+    background: rgba(156, 210, 255, 0.08);
+}
+
+.resume-project-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.resume-project-icon img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.resume-project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.resume-project-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.resume-project-top strong {
+    color: var(--text);
+    font-size: 0.98rem;
+}
+
+.resume-project-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.resume-tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--bg-shell);
+    border: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text);
+}
+
+.resume-tech-badge img {
+    width: 13px;
+    height: 13px;
+    object-fit: contain;
+}
+
+.resume-project-summary {
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Skills & Footer */
+.resume-skill-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.resume-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+.resume-top-btn {
+    padding: 11px 20px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: #9CD2FF;
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition: border-color 120ms ease;
+}
+
+.resume-top-btn:hover {
+    border-color: #9CD2FF;
+}
