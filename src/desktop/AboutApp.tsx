@@ -17,7 +17,9 @@ export function AboutApp({ onOpenApp }: AboutAppProps) {
             </div>
 
             <p className="app-copy">
-                About me developer...
+                I&apos;m a computer engineering student at RIT who loves low-level and embedded coding. I enjoy
+                building utility scripts, digging into how systems work under the hood, and picking up new tech
+                along the way.
             </p>
 
             <hr className="app-divider" />
@@ -25,7 +27,8 @@ export function AboutApp({ onOpenApp }: AboutAppProps) {
             <div className="about-section">
                 <h4 className="pixel-subheading about-mint">Between matches</h4>
                 <p className="app-copy">
-                    About me hobbies...
+                    Off the clock, you&apos;ll usually find me tinkering with fun hardware projects or messing
+                    around with my homelab. I also really enjoy video games!
                 </p>
             </div>
 
