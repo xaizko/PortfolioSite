@@ -40,7 +40,7 @@ export const PROJECTS = [
         name: "Quant Bro",
         summary: "A quantitative trading simulator built with a Rust backend and React frontend.",
         description:
-            "Quanto bro description coming soon...",
+            "Quant Bro is a solana powered crypto trading simulated network. It allows players to expereicen live crypto trading in order to learn!",
         icon: "/images/projects/quant-bro/icon.png",
         tech: ["typescript", "react", "rust", "solana"],
         images: [
