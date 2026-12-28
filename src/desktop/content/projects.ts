@@ -1,4 +1,7 @@
 export const technologies = {
+    asm: { label: "ASM", logo: "/images/tech/asm.svg"},
+    c: { label: "C", logo: "/images/tech/c.svg"},
+    cpp: { label: "C++", logo: "/images/tech/cpp.svg"},
     discordjs: { label: "discord.js", logo: "/images/tech/discordjs.svg" },
     express: { label: "Express", logo: "/images/tech/express.svg" },
     libcurl: { label: "libcurl", logo: "/images/tech/libcurl.svg" },
@@ -6,6 +9,7 @@ export const technologies = {
     nodejs: { label: "Node.js", logo: "/images/tech/nodejs.svg" },
     postgresql: { label: "PostgreSQL", logo: "/images/tech/postgresql.svg" },
     powershell: { label: "PowerShell", logo: "/images/tech/powershell.svg" },
+    python: { label: "Python", logo: "/images/tech/python.svg" },
     raylib: { label: "raylib", logo: "/images/tech/raylib.svg" },
     react: { label: "React", logo: "/images/tech/react.svg" },
     rust: { label: "Rust", logo: "/images/tech/rust.svg" },
