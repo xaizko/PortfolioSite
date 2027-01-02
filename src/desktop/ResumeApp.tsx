@@ -14,9 +14,10 @@ const FEATURED_IDS = ["quant-bro"] as const;
 export function ResumeApp({ onOpenApp, onSelectProject }: ResumeAppProps) {
     const scrollRef = useRef<HTMLDivElement>(null);
 
-    const featuredProjects = FEATURED_IDS.map((id) =>
-        PROJECTS.find((p) => p.id === id)
-    ).filter((p): p is (typeof PROJECTS)[number] => Boolean(p));
+    const featuredProjects = FEATURED_IDS.flatMap((id) => {
+        const project = PROJECTS.find((p) => p.id === id);
+        return project ? [project] : [];
+    });
 
     function scrollToSection(id: string) {
         const el = scrollRef.current?.querySelector(`#resume-${id}`);
