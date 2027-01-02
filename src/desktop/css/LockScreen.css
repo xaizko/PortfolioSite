@@ -6,7 +6,7 @@
     justify-content: space-between;
     height: 100dvh;
     padding: clamp(56px, 12vh, 112px) 24px 48px;
-    background: url('images/wallpaper.png') center / cover no-repeat;
+    background: url('/PortfolioSite/images/wallpaper.png') center / cover no-repeat;
     user-select: none;
     cursor: pointer;
 }
