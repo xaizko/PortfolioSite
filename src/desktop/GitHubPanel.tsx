@@ -13,7 +13,7 @@ export function GitHubPanel({ onBrowseProjects, onClose }: GitHubPanelProps) {
             </button>
 
             <div className="about-header">
-                <img className="about-avatar" src="/images/icons/avatar.png" alt="avatar" />
+                <img className="about-avatar" src="images/icons/avatar.png" alt="avatar" />
                 <div className="about-identity">
                     <h3 className="pixel-heading">Tony Tran</h3>
                     <span className="about-handle">@xaizko</span>
@@ -38,7 +38,7 @@ export function GitHubPanel({ onBrowseProjects, onClose }: GitHubPanelProps) {
                 href="https://github.com/xaizko"
                 target="_blank"
             >
-                <img src="/images/icons/github.png" alt="" />
+                <img src="images/icons/github.png" alt="" />
                 <span>github.com/xaizko</span>
                 <span>↗</span>
             </a>

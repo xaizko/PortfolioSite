@@ -14,10 +14,10 @@ export interface AppDefinition {
 }
 
 export const APPS: readonly AppDefinition[] = [
-    { id: "about", label: "About", icon: "/images/icons/about.png", pinnedToTaskbar: false },
-    { id: "projects", label: "Projects", icon: "/images/icons/projects.png", pinnedToTaskbar: true },
-    { id: "resume", label: "Resume", icon: "/images/icons/resume.png", pinnedToTaskbar: true },
-    { id: "contact", label: "Contact", icon: "/images/icons/contact.png", pinnedToTaskbar: true },
+    { id: "about", label: "About", icon: "images/icons/about.png", pinnedToTaskbar: false },
+    { id: "projects", label: "Projects", icon: "images/icons/projects.png", pinnedToTaskbar: true },
+    { id: "resume", label: "Resume", icon: "images/icons/resume.png", pinnedToTaskbar: true },
+    { id: "contact", label: "Contact", icon: "images/icons/contact.png", pinnedToTaskbar: true },
 ];
 
 export function getApp(id: AppId): AppDefinition {

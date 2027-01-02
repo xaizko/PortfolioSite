@@ -34,9 +34,9 @@ export function Taskbar({
         <footer className="taskbar">
             {/* Left side task bar */}
             <div className="taskbar-left">
-                <img src="/images/icons/heart.png" alt="" />
-                <img src="/images/icons/heart.png" alt="" />
-                <img src="/images/icons/heart.png" alt="" />
+                <img src="images/icons/heart.png" alt="" />
+                <img src="images/icons/heart.png" alt="" />
+                <img src="images/icons/heart.png" alt="" />
                 <span>Xaizko</span>
             </div>
 
@@ -48,7 +48,7 @@ export function Taskbar({
                     data-active={isStartOpen || undefined}
                     onClick={onToggleStart}
                     >
-                    <img src="/images/icons/avatar.png" alt="" />
+                    <img src="images/icons/avatar.png" alt="" />
                 </button>
                 
                 {/* Divider between avatar and buttons */}   
@@ -79,7 +79,7 @@ export function Taskbar({
                     data-state={isGitHubOpen ? "open" : undefined}
                     onClick={onToggleGitHub}
                 >
-                    <img src="/images/icons/github.png" alt="" />
+                    <img src="images/icons/github.png" alt="" />
                 </button>
             </div>
 
@@ -87,13 +87,13 @@ export function Taskbar({
             <div className="taskbar-right">
                 <div className="taskbar-tray">
                     <button type="button" className="taskbar-btn">
-                        <img src="/images/icons/wifi.png" alt="" />
+                        <img src="images/icons/wifi.png" alt="" />
                     </button>
                     <button type="button" className="taskbar-btn">
-                        <img src="/images/icons/sound.png" alt="" />
+                        <img src="images/icons/sound.png" alt="" />
                     </button>
                     <button type="button" className="taskbar-btn">
-                        <img src="/images/icons/battery.png" alt="" />
+                        <img src="images/icons/battery.png" alt="" />
                     </button>
                 </div>
 

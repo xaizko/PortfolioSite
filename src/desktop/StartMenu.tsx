@@ -16,7 +16,7 @@ export function StartMenu ({ onOpenApp, onOpenGitHub, onLock }: StartMenuProps) 
                 className="start-profile"
                 onClick={(e) => onOpenApp("about", e.currentTarget)}
             >
-                <img className="start-avatar" src="/images/icons/avatar.png" alt="" />
+                <img className="start-avatar" src="images/icons/avatar.png" alt="" />
                 <div className="start-user">
                     <span className="start-name">Tony Tran</span>
                     <span className="start-handle">@xaizko</span>
@@ -40,7 +40,7 @@ export function StartMenu ({ onOpenApp, onOpenGitHub, onLock }: StartMenuProps) 
                 ))}
 
                 <button type="button" className="start-app-btn" onClick={onOpenGitHub}>
-                    <img src="/images/icons/github.png" alt="" />
+                    <img src="images/icons/github.png" alt="" />
                     <span>GitHub</span>
                 </button>
             </div>
@@ -49,7 +49,7 @@ export function StartMenu ({ onOpenApp, onOpenGitHub, onLock }: StartMenuProps) 
 
             {/* Lock screen button */}
             <button type="button" className="start-lock-btn" onClick={onLock}>
-                <img src="/images/icons/lock.png" alt="" />
+                <img src="images/icons/lock.png" alt="" />
                 <span>Lock screen</span>
             </button>
         </nav>

@@ -42,7 +42,7 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
         <div className="lock-screen" onClick={onUnlock}>
             <div className="lock-header">
                 <h1 className="lock-title">
-                    <img src="/images/icons/lock.png" alt="" />
+                    <img src="images/icons/lock.png" alt="" />
                     <span>Xaizko's Portfolio</span>
                 </h1>
 
@@ -60,7 +60,7 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
                     onUnlock();
                 }}
             >
-                <img src="/images/icons/keyboard.png" alt="" />
+                <img src="images/icons/keyboard.png" alt="" />
                 <span>Press any key or click to unlock</span>
             </button>
         </div>

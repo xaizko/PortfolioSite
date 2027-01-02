@@ -18,7 +18,7 @@ export function ContactApp({ onOpenEmail, onOpenGithub }: ContactAppProps) {
             <div className="contact-list">
                 <button type="button" className="contact-row" onClick={onOpenEmail}>
                     <span className="contact-icon-box contact-icon-pink">
-                        <img src="/images/icons/contact.png" alt="" />
+                        <img src="images/icons/contact.png" alt="" />
                     </span>
                     <span className="contact-row-text">
                         <strong>Email</strong>
@@ -29,7 +29,7 @@ export function ContactApp({ onOpenEmail, onOpenGithub }: ContactAppProps) {
 
                 <button type="button" className="contact-row" onClick={onOpenGithub}>
                     <span className="contact-icon-box">
-                        <img src="/images/icons/github.png" alt="" />
+                        <img src="images/icons/github.png" alt="" />
                     </span>
                     <span className="contact-row-text">
                         <strong>Github</strong>

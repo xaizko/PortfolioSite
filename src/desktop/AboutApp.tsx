@@ -9,7 +9,7 @@ export function AboutApp({ onOpenApp }: AboutAppProps) {
     return (
         <div className="app-content about-app">
             <div className="about-header">
-                <img className="about-avatar" src="/images/icons/avatar.png" alt="Avatar" />
+                <img className="about-avatar" src="images/icons/avatar.png" alt="Avatar" />
                 <div className="about-identity">
                     <h3 className="pixel-heading">Tony Tran</h3>
                     <span className="about-handle">@xaizko</span>
