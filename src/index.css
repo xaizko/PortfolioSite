@@ -55,7 +55,7 @@ button:focus-visible {
     display: grid;
     grid-template-rows: minmax(0, 1fr) 72px;
     height: 100dvh;
-    background: url('images/wallpaper.png') center / cover no-repeat;
+    background: url('/PortfolioSite/images/wallpaper.png') center / cover no-repeat;
 }
 
 .desktop-workspace {
